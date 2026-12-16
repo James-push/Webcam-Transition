@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hand-Sign Vanish</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;color:#eee;font:14px system-ui,sans-serif;overflow:hidden}
+  #stage{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+  canvas{max-width:100%;max-height:100%;transform:scaleX(-1)}
+  video{display:none}
+  #hud{position:absolute;top:12px;left:12px;background:#000a;padding:10px 14px;border-radius:8px;line-height:1.6}
+  #msg{position:absolute;bottom:24px;width:100%;text-align:center;font-size:22px;text-shadow:0 2px 6px #000}
+  /* Call mode (?obs): clean full-frame video, unmirrored, no UI. H shows the panel for setup. */
+  body.obs{background:#000}
+  body.obs canvas{transform:none;width:100vw;height:100vh;max-width:none;max-height:none;object-fit:cover}
+  body.obs:not(.show-ui) #hud, body.obs:not(.show-ui) #msg{display:none}
+  b{color:#ffb347}
+  button{margin-top:6px;background:#ffb347;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="video" playsinline muted></video>
+  <canvas id="out"></canvas>
+  <div id="hud">
+    State: <b id="state">loading…</b><br>
+    Sign: <b id="sign">–</b><br>
+    FPS: <b id="fps">0</b> · <b id="ms">0</b> ms/frame<br>
+    Match: <b id="match">–</b> <small>(&lt; 0.4 fires)</small><br>
+    <small id="poses"></small><br>
+    <small>✌✌ two hands together, index+middle up → vanish<br>✋ open palm → reappear<br><b>V</b> = record vanish pose · <b>A</b> = record appear pose<br><b>C</b> = clear recorded poses · <b>B</b> = live background<br><b>H</b> = hide/show this panel (call mode)</small><br>
+    <button id="roombtn">Capture empty room (5 s)</button>
+    <button id="bgbtn">Set background image…</button> <small>(or drop / paste an image)</small>
+    <input id="bgfile" type="file" accept="image/*" hidden>
+  </div>
+  <div id="msg">Loading models…</div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

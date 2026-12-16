@@ -1,0 +1,50 @@
+{
+  "name": "VanishCam",
+  "current_scene": "Vanish",
+  "current_program_scene": "Vanish",
+  "scene_order": [{ "name": "Vanish" }],
+  "groups": [],
+  "sources": [
+    {
+      "name": "Vanish cam",
+      "uuid": "6b1f3c2e-5a4d-4e8b-9c11-0d2a7e5f9a01",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "http://localhost:5173/?obs",
+        "width": 1920,
+        "height": 1080,
+        "reroute_audio": true,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      },
+      "enabled": true
+    },
+    {
+      "name": "Vanish",
+      "uuid": "6b1f3c2e-5a4d-4e8b-9c11-0d2a7e5f9a02",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Vanish cam",
+            "source_uuid": "6b1f3c2e-5a4d-4e8b-9c11-0d2a7e5f9a01",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "align": 5,
+            "bounds_type": 0,
+            "pos": { "x": 0.0, "y": 0.0 },
+            "scale": { "x": 1.0, "y": 1.0 },
+            "id": 1
+          }
+        ]
+      },
+      "enabled": true
+    }
+  ]
+}
